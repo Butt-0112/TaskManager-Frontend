@@ -1,18 +1,18 @@
-import { Button } from "@/components/ui/button"
-
+'use client'
+import { TaskManager } from "@/components/task-manager"
+import { Button } from "@/components/ui/button" 
+import { useAuth } from "@/context/index"
+ 
 export default function Page() {
+  const {logout,user} = useAuth()
   return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
-        </div>
-        <div className="font-mono text-xs text-muted-foreground">
-          (Press <kbd>d</kbd> to toggle dark mode)
-        </div>
+    <div className="min-h-screen bg-linear-to-br from-slate-50 to-slate-100 px-4 dark:from-slate-950 dark:to-slate-900 sm:px-8">
+      {user && <div className="flex justify-between items-center w-full py-8">
+         <h3 className="scroll-m-20 text-2xl font-semibold tracking-tight">Welcome, {user.name}</h3>
+      <Button onClick={logout}>Logout</Button>
+        </div>}
+      <div className="mx-auto max-w-6xl">
+        <TaskManager />
       </div>
     </div>
   )
